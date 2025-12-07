@@ -74,21 +74,42 @@
             transition: opacity 0.5s ease;
         }
 
-        /* --- FIXED TEXT HOVER EFFECT --- */
-        .text-outline {
-            color: currentColor; /* Solid fill by default */
-            -webkit-text-stroke: 0px transparent; /* No outline by default */
+        /* --- KINETIC TITLE EFFECT --- */
+        .title-effect {
+            color: currentColor; /* Solid by default */
+            -webkit-text-stroke: 0px transparent;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); /* Elegant easing */
             position: relative;
             z-index: 20;
-            transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+            display: inline-block;
+        }
+
+        .title-effect:hover {
+            color: transparent; /* Hollow out */
+            -webkit-text-stroke: 1.5px currentColor; /* Add stroke */
+            letter-spacing: 0.15em; /* Expand spacing */
+            transform: scale(1.05); /* Slight lift */
+            text-shadow: 0 0 30px currentColor; /* Ambient glow */
         }
         
-        .text-outline:hover {
-            -webkit-text-fill-color: transparent; /* Only make the fill transparent */
-            -webkit-text-stroke: 1.5px currentColor; /* Use the parent text color for stroke */
-            text-shadow: 0 0 30px currentColor; /* Bloom effect */
-            transform: scale(1.05);
-            letter-spacing: 0.05em;
+        /* Optional: Add a subtle blur transition for smoothness */
+        .title-effect::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            color: currentColor;
+            opacity: 0;
+            filter: blur(8px);
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .title-effect:hover::after {
+            opacity: 0.4;
         }
 
         /* --- GLASS CARDS --- */
@@ -158,12 +179,6 @@
                 if(ctxRef.current.state === 'suspended') ctxRef.current.resume();
             };
 
-            const resume = () => {
-                if (ctxRef.current && ctxRef.current.state === 'suspended') {
-                    ctxRef.current.resume();
-                }
-            };
-
             const playClick = () => {
                 if(!ctxRef.current) return;
                 const t = ctxRef.current.currentTime;
@@ -196,7 +211,7 @@
                 osc.stop(t + 0.1);
             };
 
-            return { init, resume, sfx: { click: playClick, hover: playHover } };
+            return { init, sfx: { click: playClick, hover: playHover } };
         };
 
         // --- LIQUID ETHER IMPLEMENTATION ---
@@ -1286,20 +1301,23 @@
                 >
                     <span className="relative z-10 font-mono text-xs uppercase group-hover:text-white transition-colors duration-300">{children}</span>
                     <div className="absolute inset-0 bg-black transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
-                    <div className="absolute inset-0 border border-black/20"></div>
+                    <div className="absolute inset-0 border border-black/20 dark:border-white/20"></div>
                 </button>
             );
         };
 
+        /* --- FIXED WORK ITEM (Dynamic Theme Support) --- */
         const WorkItem = ({ index, title, cat }) => (
-            <div className="group w-full py-10 border-b border-black/10 flex items-center justify-between cursor-none hover:pl-4 transition-all duration-500 relative">
+            // Changed border-black/10 to border-current/10 to adapt to text color
+            <div className="group w-full py-10 border-b border-current/10 flex items-center justify-between cursor-none hover:pl-4 transition-all duration-500 relative">
                 <div className="flex items-baseline gap-12">
-                    <span className="font-mono text-xs text-black/40 group-hover:text-black transition-colors">0{index}</span>
-                    <h2 className="font-display text-3xl md:text-5xl uppercase text-black group-hover:opacity-100 opacity-80 transition-opacity">{title}</h2>
+                    {/* Removed text-black, using opacity on current color */}
+                    <span className="font-mono text-xs opacity-40 group-hover:opacity-100 transition-opacity">0{index}</span>
+                    <h2 className="font-display text-3xl md:text-5xl uppercase opacity-80 group-hover:opacity-100 transition-opacity">{title}</h2>
                 </div>
                 <div className="flex items-center gap-4">
-                    <span className="font-mono text-xs uppercase tracking-widest opacity-40 group-hover:opacity-100 transition-opacity hidden md:block text-black">{cat}</span>
-                    <span className="text-xl opacity-0 group-hover:opacity-100 transition-opacity transform -translate-x-4 group-hover:translate-x-0 duration-300 text-black">→</span>
+                    <span className="font-mono text-xs uppercase tracking-widest opacity-40 group-hover:opacity-100 transition-opacity hidden md:block">{cat}</span>
+                    <span className="text-xl opacity-0 group-hover:opacity-100 transition-opacity transform -translate-x-4 group-hover:translate-x-0 duration-300">→</span>
                 </div>
             </div>
         );
