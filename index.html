@@ -46,7 +46,6 @@
         body {
             margin: 0;
             padding: 0;
-            cursor: none;
             overflow-x: hidden;
             overflow-y: auto;
             overscroll-behavior: none;
@@ -61,8 +60,12 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Ensure cursor hidden on everything to use custom one */
-        * { cursor: none !important; }
+        /* --- CURSOR LOGIC --- */
+        /* Only hide system cursor on non-touch/larger screens */
+        @media (min-width: 768px) {
+            body { cursor: none; }
+            * { cursor: none !important; }
+        }
         
         #canvas-container {
             position: fixed;
@@ -1233,18 +1236,18 @@
 
             return (
                 <>
-                    {/* Inner Dot */}
+                    {/* Inner Dot - Hidden on Mobile */}
                     <div 
                         ref={cursorInnerRef} 
-                        className={`fixed top-0 left-0 w-2 h-2 bg-white rounded-full pointer-events-none z-[9999] -ml-1 -mt-1 mix-blend-difference transition-all duration-200 
+                        className={`hidden md:block fixed top-0 left-0 w-2 h-2 bg-white rounded-full pointer-events-none z-[9999] -ml-1 -mt-1 mix-blend-difference transition-all duration-200 
                             ${isHovering ? 'scale-150' : 'scale-100'}
                         `}
                     ></div>
                     
-                    {/* Outer Snappy Ring - Removed the slow circle effect, now instant */}
+                    {/* Outer Snappy Ring - Hidden on Mobile */}
                     <div 
                         ref={cursorOuterRef} 
-                        className={`fixed top-0 left-0 pointer-events-none z-[9998] rounded-full border border-white mix-blend-difference transition-all duration-150 ease-out flex items-center justify-center -ml-5 -mt-5
+                        className={`hidden md:block fixed top-0 left-0 pointer-events-none z-[9998] rounded-full border border-white mix-blend-difference transition-all duration-150 ease-out flex items-center justify-center -ml-5 -mt-5
                             ${isHovering ? 'w-16 h-16 -ml-8 -mt-8 opacity-100 border-2' : 'w-8 h-8 -ml-4 -mt-4 opacity-50'} 
                             ${isClicking ? 'scale-75' : 'scale-100'}
                         `}
@@ -1370,14 +1373,14 @@
                             </div>
                             <div className="md:col-span-5 glass-card p-12 text-current">
                                 <div className="font-mono text-xs opacity-50 mb-8">003 / ABOUT</div>
-                                <h3 className="font-display text-4xl mb-8 leading-tight">Physics of <br/>Digital Space</h3>
+                                <h3 className="font-display text-4xl mb-8 leading-tight">Modern Digital<br/>Experiences</h3>
                                 <p className="font-body text-base leading-relaxed opacity-70 mb-8 font-light">
-                                    We reject the static page. QDLA envisions the web as a living environment governed by kinetic laws and user intent.
+                                    We believe websites should do more than just display information—they should engage. We specialize in building modern, interactive web platforms that blend stunning visuals with intuitive functionality, ensuring your digital presence leaves a lasting impact.
                                 </p>
                                 <ul className="space-y-4 font-mono text-xs opacity-60">
-                                    <li className="flex gap-4"><span className="font-bold">01</span> Generative Systems</li>
-                                    <li className="flex gap-4"><span className="font-bold">02</span> Spatial Audio</li>
-                                    <li className="flex gap-4"><span className="font-bold">03</span> Fluid Dynamics</li>
+                                    <li className="flex gap-4"><span className="font-bold">01</span> Fluid Interactions</li>
+                                    <li className="flex gap-4"><span className="font-bold">02</span> Modern Architecture</li>
+                                    <li className="flex gap-4"><span className="font-bold">03</span> Next-Gen Web</li>
                                 </ul>
                             </div>
                         </div>
